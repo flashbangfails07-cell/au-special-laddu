@@ -1,0 +1,455 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A Murmura Laddu sweet product available for purchase in the store.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "price": {
+          "type": "number"
+        },
+        "compareAtPrice": {
+          "type": "number"
+        },
+        "piecesPerPack": {
+          "type": "integer"
+        },
+        "weightGrams": {
+          "type": "integer"
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subtitle",
+        "description",
+        "price",
+        "piecesPerPack",
+        "stock",
+        "imageUrl",
+        "category",
+        "featured",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer purchase order with delivery details, payment selection, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pinCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 10,
+          "pattern": "^[1-9][0-9]{5}$"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1 to 20) of purchased order line items."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": [
+            "Online Payment",
+            "UPI QR",
+            "UPI",
+            "Google Pay",
+            "PhonePe",
+            "Paytm",
+            "Debit / Credit Card",
+            "Razorpay",
+            "Cash on Delivery",
+            "Online Gateway"
+          ]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "paid", "unpaid", "cod_pending", "failed"]
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "confirmed",
+            "packed",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "mobile",
+        "address",
+        "pinCode",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile, verified mobile status, and saved delivery addresses isolated by owner UID and admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer"],
+          "description": "Immutable customer role. Customers can never assign themselves admin."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "defaultPinCode": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "savedAddresses": {
+          "type": "array",
+          "description": "Bounded list (max 5) of saved Indian delivery addresses."
+        },
+        "totalOrders": {
+          "type": "integer"
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "lastOrderAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "role",
+        "name",
+        "email",
+        "totalOrders",
+        "totalSpent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review displayed on the storefront.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "authorName",
+        "city",
+        "rating",
+        "comment",
+        "productName",
+        "createdAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storewide payment, shipping, and contact configuration.",
+      "type": "object",
+      "properties": {
+        "codEnabled": {
+          "type": "boolean"
+        },
+        "onlineGatewayEnabled": {
+          "type": "boolean"
+        },
+        "upiId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "freeShippingThreshold": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "storePhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25
+        },
+        "storeEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "storeAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 250
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "codEnabled",
+        "onlineGatewayEnabled",
+        "upiId",
+        "whatsappNumber",
+        "freeShippingThreshold",
+        "shippingFee",
+        "storePhone",
+        "storeEmail",
+        "storeAddress",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit admin registry document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog (public read, admin-only write)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders (owner read/create, admin read/update/delete)."
+    },
+    "/customers/{userId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Isolated customer PII profiles (owner read/create/update, admin read/update)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews (public read, verified user create, admin delete)."
+    },
+    "/settings/store": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storewide shipping, COD, and UPI settings (public read, admin write)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents (admin read/write only)."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/assets/aistudio/image_c53c5f0a.png</image:loc>
+      <image:title>AU Special Murmura Laddu — Handcrafted Bade and Chhote Laddu</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/products/bade-murmura-laddu-12</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/assets/aistudio/image_8f6c797d.png</image:loc>
+      <image:title>AU Special Bade Murmura Laddu (12 Pieces) — ₹159</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/products/chhote-murmura-laddu-30</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ais-pre-y5mqobhtdo622jijfdnuaz-52297958740.asia-northeast1.run.app/assets/aistudio/image_7c595723.png</image:loc>
+      <image:title>AU Special Chhote Murmura Laddu (30 Pieces) — ₹99</image:title>
+    </image:image>
+  </url>
+</urlset>

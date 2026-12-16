@@ -1,0 +1,6 @@
+{
+  "name": "AU Special Murmura Laddu",
+  "description": "Chhota Sa Laddu, Badi Khushi — Authentic Indian Bade & Chhote Murmura Laddu handcrafted with organic jaggery and crisp puffed rice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
